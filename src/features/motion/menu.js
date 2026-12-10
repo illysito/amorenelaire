@@ -17,6 +17,7 @@ function menu() {
 
   let black = '#302f2f'
   let green = '#e7fe53'
+  let pink = '#ffd1d3'
 
   // let activeColor = green
   let passiveColor = green
@@ -32,8 +33,8 @@ function menu() {
     }
 
     if (scroll > maxScroll) {
-      activeColor = green
-      backgroundColor = black
+      activeColor = black
+      backgroundColor = pink
     } else {
       activeColor = black
       backgroundColor = green

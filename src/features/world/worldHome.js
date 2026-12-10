@@ -213,7 +213,7 @@ export default class WorldHome {
                 index == this.imageStore.length - 5
               ) {
                 gsap.to(item, {
-                  delay: 0.6,
+                  delay: 0.4,
                   warpFactor: 1,
                   duration: 1.2,
                   ease: 'power3.inOut',
@@ -455,62 +455,70 @@ export default class WorldHome {
         )
       ),
       // WEDDINGS
+      // Miri x Joan -- set
+      loader.loadAsync(
+        githubToJsDelivr(
+          'https://github.com/illysito/amorenelaire/blob/3a066863a5a6f1c2b3e8d9e2074f80296f806ce4/textures/BODA_M%26J-18.webp'
+        )
+      ),
+      // Zoa x Diego -- gozando BN
       loader.loadAsync(
         githubToJsDelivr(
           'https://github.com/illysito/amorenelaire/blob/04a272803d184b7b7db65fda964d26b2c89a2af4/textures/Z%26D_preview-48.webp'
         )
       ),
+      // Amanda x Paula -- Papayas
       loader.loadAsync(
         githubToJsDelivr(
-          'https://github.com/illysito/amorenelaire/blob/04a272803d184b7b7db65fda964d26b2c89a2af4/textures/Z%26D_preview-10.webp'
+          'https://github.com/illysito/amorenelaire/blob/3a066863a5a6f1c2b3e8d9e2074f80296f806ce4/textures/Boda%20Amanda%20%26%20Paula%20-63.webp'
         )
       ),
-      // Amanda x Paula
+      // Conchi & Adrian -- crown
       loader.loadAsync(
         githubToJsDelivr(
-          'https://github.com/illysito/amorenelaire/blob/9e43d2cbf191e1bad96c1e22e30f890dd6e1768e/textures/Boda%20Amanda%20%26%20Paula%20-30.webp'
+          'https://github.com/illysito/amorenelaire/blob/3a066863a5a6f1c2b3e8d9e2074f80296f806ce4/textures/Adria%CC%81n%20%26%20Conchi-58%20(1).webp'
         )
       ),
+      // Conchi x Adrian -- coche BN
       loader.loadAsync(
         githubToJsDelivr(
-          'https://github.com/illysito/amorenelaire/blob/9e43d2cbf191e1bad96c1e22e30f890dd6e1768e/textures/Boda%20Amanda%20%26%20Paula%20-30.webp'
+          'https://github.com/illysito/amorenelaire/blob/3a066863a5a6f1c2b3e8d9e2074f80296f806ce4/textures/Adria%CC%81n%20%26%20Conchi-253.webp'
         )
       ),
+      // Miri & Joan -- tuneras
       loader.loadAsync(
         githubToJsDelivr(
-          'https://github.com/illysito/amorenelaire/blob/04a272803d184b7b7db65fda964d26b2c89a2af4/textures/Boda%20Amanda%20%26%20Paula%20-25.webp'
+          'https://github.com/illysito/amorenelaire/blob/3a066863a5a6f1c2b3e8d9e2074f80296f806ce4/textures/Boda%20Amanda%20%26%20Paula%20-29.webp'
         )
       ),
-      // Conchi x Adrian
+      // Conchi x Adrian -- vestido BN
       loader.loadAsync(
         githubToJsDelivr(
-          'https://github.com/illysito/amorenelaire/blob/04a272803d184b7b7db65fda964d26b2c89a2af4/textures/Adria%CC%81n%20%26%20Conchi-1011.webp'
+          'https://github.com/illysito/amorenelaire/blob/3a066863a5a6f1c2b3e8d9e2074f80296f806ce4/textures/Adria%CC%81n%20%26%20Conchi-23%20(1).webp'
         )
       ),
+      // Amanda x Paula -- flores
       loader.loadAsync(
         githubToJsDelivr(
-          'https://github.com/illysito/amorenelaire/blob/04a272803d184b7b7db65fda964d26b2c89a2af4/textures/Adria%CC%81n%20%26%20Conchi-1129.webp'
+          'https://github.com/illysito/amorenelaire/blob/3a066863a5a6f1c2b3e8d9e2074f80296f806ce4/textures/Boda%20Amanda%20%26%20Paula%20-29.webp'
         )
       ),
-      // Miri x Joan
+      // Amanda x Paula -- flores
+      loader.loadAsync(
+        githubToJsDelivr(
+          'https://github.com/illysito/amorenelaire/blob/3a066863a5a6f1c2b3e8d9e2074f80296f806ce4/textures/Boda%20Amanda%20%26%20Paula%20-29.webp'
+        )
+      ),
+      // Miri x Joan -- ramo
       loader.loadAsync(
         githubToJsDelivr(
           'https://github.com/illysito/amorenelaire/blob/04a272803d184b7b7db65fda964d26b2c89a2af4/textures/BODA_M%26J-590.webp'
         )
       ),
+      // Zoa x Diego -- zoa
       loader.loadAsync(
         githubToJsDelivr(
-          'https://github.com/illysito/amorenelaire/blob/9e43d2cbf191e1bad96c1e22e30f890dd6e1768e/textures/BODA_M%26J-473%20(1).webp'
-        )
-      ),
-      loader.loadAsync(
-        githubToJsDelivr(
-          'https://github.com/illysito/amorenelaire/blob/9e43d2cbf191e1bad96c1e22e30f890dd6e1768e/textures/BODA_M%26J-473%20(1).webp'
-        )
-      ),
-      loader.loadAsync(
-        githubToJsDelivr(
-          'https://github.com/illysito/amorenelaire/blob/04a272803d184b7b7db65fda964d26b2c89a2af4/textures/Boda%20Amanda%20%26%20Paula%20-25.webp'
+          'https://github.com/illysito/amorenelaire/blob/3a066863a5a6f1c2b3e8d9e2074f80296f806ce4/textures/Z%26D_preview-10.webp'
         )
       ),
       // SERVICES
@@ -595,6 +603,7 @@ export default class WorldHome {
           'https://github.com/illysito/amorenelaire/blob/fd553573ce0c483baa0da9e6010e96fa6792c9e0/textures/BlackBG.png'
         )
       ),
+      // Conchi & Adrián - vestido BN
       loader.loadAsync(
         githubToJsDelivr(
           'https://github.com/illysito/amorenelaire/blob/fd553573ce0c483baa0da9e6010e96fa6792c9e0/textures/BlackBG.png'
