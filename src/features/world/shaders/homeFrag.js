@@ -18,6 +18,7 @@ uniform float u_offsetFactor;
 uniform float u_amp;
 uniform float u_freq;
 uniform float u_warpFactor;
+uniform float u_radiusMultiplier;
 
 uniform float u_scroll;
 uniform float u_grain;
@@ -230,9 +231,11 @@ void main()
     float noisyDist = mouseDist + brushNoise * 0.4 * u_warpFactor;
 
     // 0 inside cursor area → 1 outside
+    float radius = u_warpFactor * u_radiusMultiplier;
+
     mouseMask = smoothstep(
-      u_warpFactor - 0.0005,
-      u_warpFactor,
+      radius - 0.0005,
+      radius,
       noisyDist
     );
 

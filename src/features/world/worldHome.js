@@ -7,6 +7,9 @@ import vert from './shaders/vertexShader'
 const canvas = document.getElementById('three-canvas')
 const wrapper = document.querySelector('.canvas')
 const dpr = Math.min(window.devicePixelRatio || 1, 2)
+const mousetrack = document.querySelector('.mousetrack-container')
+const mousetrackPs = mousetrack.querySelectorAll('.mousetrack-p')
+const valueWrappers = [...document.querySelectorAll('.value-wrapper')]
 
 function githubToJsDelivr(permalink) {
   return permalink
@@ -23,6 +26,8 @@ export default class WorldHome {
     this.scrollValue = 0
     this.mouseX = 0
     this.mouseY = 0
+    this.targetGlobalMouseX = 0
+    this.targetGlobalMouseY = 0
     this.targetMouseX = 0
     this.targetMouseY = 0
     this.lerpFactor = 0.05
@@ -56,6 +61,9 @@ export default class WorldHome {
         opacity: 0,
       })
     })
+
+    this.serviceActiveIndex = 0
+    this.serviceTexturesGlobal = []
 
     // renderer
     this.renderer = new THREE.WebGLRenderer({
@@ -164,15 +172,16 @@ export default class WorldHome {
       { passive: true }
     )
 
-    // window.addEventListener('mousemove', (e) => {
-    //   this.targetMouseX = e.clientX / window.innerWidth
-    //   this.targetMouseY = e.clientY / window.innerHeight
-    // })
+    window.addEventListener('mousemove', (e) => {
+      this.targetGlobalMouseX = e.clientX
+      this.targetGlobalMouseY = e.pageY
+    })
 
     this.domImageWrappers.forEach((w, index) => {
       const item = this.imageStore[index]
 
       w.addEventListener('mousemove', (e) => {
+        if (index == 1 || index == this.imageStore.length - 6) return
         const rect = w.getBoundingClientRect()
 
         item.targetMouseX = (e.clientX - rect.left) / rect.width
@@ -182,30 +191,91 @@ export default class WorldHome {
       w.addEventListener('mouseenter', () => {
         gsap.killTweensOf(item, 'warpFactor')
 
-        gsap.to(item, {
-          warpFactor: 0.108,
-          duration: 1.2,
-          ease: 'power2.inOut',
-          onComplete: () => {
-            // If they're still hovering, slowly consume the image
-            gsap.to(item, {
-              delay: 2.4,
-              warpFactor: 1,
-              duration: 1.2,
-              ease: 'power3.inOut',
-            })
-          },
-        })
+        // Claim & Services
+        if (index == 1 || index == this.imageStore.length - 6) {
+          gsap.to(item, {
+            warpFactor: 0.106,
+            duration: 1.2,
+            ease: 'power2.inOut',
+          })
+          // All other canvases
+        } else {
+          gsap.to(item, {
+            warpFactor: 0.108,
+            duration: 1.2,
+            ease: 'power2.inOut',
+            onComplete: () => {
+              // If they're still hovering, slowly consume the image TESTIMONIALS
+              if (
+                index == this.imageStore.length - 2 ||
+                index == this.imageStore.length - 3 ||
+                index == this.imageStore.length - 4 ||
+                index == this.imageStore.length - 5
+              ) {
+                gsap.to(item, {
+                  delay: 0.6,
+                  warpFactor: 1,
+                  duration: 1.2,
+                  ease: 'power3.inOut',
+                })
+              } else {
+                console.log('nothing on complete!')
+              }
+            },
+          })
+        }
+
+        if (
+          index != 0 &&
+          index != 1 &&
+          index != this.imageStore.length - 1 &&
+          index != this.imageStore.length - 6 &&
+          index != this.imageStore.length - 5 &&
+          index != this.imageStore.length - 4 &&
+          index != this.imageStore.length - 3 &&
+          index != this.imageStore.length - 2
+        ) {
+          gsap.to(mousetrackPs, {
+            delay: 0.8,
+            yPercent: -100,
+            opacity: 1,
+            duration: 0.8,
+            ease: 'power2.inOut',
+          })
+        }
       })
 
       w.addEventListener('mouseleave', () => {
         gsap.killTweensOf(item, 'warpFactor')
+        gsap.killTweensOf(mousetrackPs)
 
-        gsap.to(item, {
-          warpFactor: 0,
-          duration: 1.2,
-          ease: 'power2.inOut',
+        if (index == 1 || index == this.imageStore.length - 6) {
+          gsap.to(item, {
+            warpFactor: 0.1,
+            duration: 1.2,
+            ease: 'power2.inOut',
+          })
+        } else {
+          gsap.to(item, {
+            warpFactor: 0,
+            duration: 1.2,
+            ease: 'power2.inOut',
+          })
+        }
+
+        gsap.to(mousetrackPs, {
+          opacity: 0,
+          yPercent: 0,
+          duration: 0.1,
+          ease: 'none',
         })
+      })
+    })
+
+    valueWrappers.forEach((w, index) => {
+      w.addEventListener('mouseenter', () => {
+        this.serviceActiveIndex = index
+        console.log(index)
       })
     })
   }
@@ -274,9 +344,13 @@ export default class WorldHome {
         img.mesh.material.uniforms.u_warpFactor.value = img.warpFactor
 
         // img.mesh.position.x -= 0.1 * (2 - 4 * this.targetMouseX)
+        const isServices = img === this.imageStore[this.imageStore.length - 6]
+        if (isServices) {
+          img.mesh.material.uniforms.u_image_2.value =
+            this.serviceTexturesGlobal[this.serviceActiveIndex]
+        }
 
         const isFooter = img === this.imageStore[this.imageStore.length - 1]
-
         if (isFooter) {
           const rect = img.img.getBoundingClientRect()
 
@@ -296,6 +370,23 @@ export default class WorldHome {
     if ((this.isScrolling || this.isResizing) && this.imageStore) {
       this.setImagePositions()
     }
+
+    // VER BODORRIO MOUSETRACK
+    this.mouseX = this.lerp(
+      this.mouseX,
+      this.targetGlobalMouseX,
+      this.lerpFactor
+    )
+    this.mouseY = this.lerp(
+      this.mouseY,
+      this.targetGlobalMouseY,
+      this.lerpFactor
+    )
+    mousetrack.style.transform = `
+    translate3d(${this.mouseX}px, ${this.mouseY}px, 0)
+    translate(-50%, -50%)
+  `
+
     // render & loop
     this.renderer.render(this.scene, this.camera)
     requestAnimationFrame(this.render.bind(this))
@@ -326,7 +417,24 @@ export default class WorldHome {
 
   // images
   async loadTextures() {
+    // Image loader
     const loader = new THREE.TextureLoader()
+    // "Video loader"
+    // function loadVideo() {
+    //   const video = document.createElement('video')
+
+    //   video.crossOrigin = 'anonymous'
+    //   video.muted = true
+    //   video.loop = true
+    //   video.playsInline = true
+    //   video.src =
+    //     'https://cdn.jsdelivr.net/gh/illysito/peso@501de17cfb57b13d48e76562b7add0bb2d774687/imgs/pesoReel3.mp4'
+
+    //   video.play().catch(console.warn)
+
+    //   return new THREE.VideoTexture(video)
+    // }
+    // const videoPaula = loadVideo()
     const perlin = await loader.loadAsync(
       githubToJsDelivr(
         'https://github.com/illysito/peso/blob/0294519c879b1beb194295665bea435293f643fa/imgs/perlinSquare.jpg'
@@ -334,18 +442,19 @@ export default class WorldHome {
     )
 
     const texturesFront = await Promise.all([
-      // Pau
-      // loader.loadAsync(
-      //   githubToJsDelivr(
-      //     'https://github.com/illysito/amorenelaire/blob/14313651f9b1110aa4ec9d46ead45adea22942d9/textures/AmorenelAirePaulaPRUEBA-12.jpg'
-      //   )
-      // ),
+      // HERO
       loader.loadAsync(
         githubToJsDelivr(
-          'https://github.com/illysito/amorenelaire/blob/004bdb4558f4ae27e31914534170fab3c14034f2/textures/AmorenelAireHERO3.jpg'
+          'https://github.com/illysito/amorenelaire/blob/ee742482720042cb40c20cf0640d60043ef8e0da/textures/AmorenelAireHeroGradient-4_-%20copia%202.jpg'
         )
       ),
-      // Zoa x Diego
+      // CLAIM
+      loader.loadAsync(
+        githubToJsDelivr(
+          'https://github.com/illysito/amorenelaire/blob/440b3e93dcd403ec2af707c8e8397e61c76586b6/textures/AmorenelAireTransaprentBG2.png'
+        )
+      ),
+      // WEDDINGS
       loader.loadAsync(
         githubToJsDelivr(
           'https://github.com/illysito/amorenelaire/blob/04a272803d184b7b7db65fda964d26b2c89a2af4/textures/Z%26D_preview-48.webp'
@@ -404,13 +513,34 @@ export default class WorldHome {
           'https://github.com/illysito/amorenelaire/blob/04a272803d184b7b7db65fda964d26b2c89a2af4/textures/Boda%20Amanda%20%26%20Paula%20-25.webp'
         )
       ),
-      // Conchi x Adrian
+      // SERVICES
       loader.loadAsync(
         githubToJsDelivr(
-          'https://github.com/illysito/amorenelaire/blob/04a272803d184b7b7db65fda964d26b2c89a2af4/textures/Adria%CC%81n%20%26%20Conchi-1011.webp'
+          'https://github.com/illysito/amorenelaire/blob/440b3e93dcd403ec2af707c8e8397e61c76586b6/textures/AmorenelAireTransaprentBG2.png'
         )
       ),
-      // Footer
+      // TESTIMONIALS
+      loader.loadAsync(
+        githubToJsDelivr(
+          'https://github.com/illysito/amorenelaire/blob/04a272803d184b7b7db65fda964d26b2c89a2af4/textures/BODA_M%26J-590.webp'
+        )
+      ),
+      loader.loadAsync(
+        githubToJsDelivr(
+          'https://github.com/illysito/amorenelaire/blob/9e43d2cbf191e1bad96c1e22e30f890dd6e1768e/textures/BODA_M%26J-473%20(1).webp'
+        )
+      ),
+      loader.loadAsync(
+        githubToJsDelivr(
+          'https://github.com/illysito/amorenelaire/blob/9e43d2cbf191e1bad96c1e22e30f890dd6e1768e/textures/BODA_M%26J-473%20(1).webp'
+        )
+      ),
+      loader.loadAsync(
+        githubToJsDelivr(
+          'https://github.com/illysito/amorenelaire/blob/04a272803d184b7b7db65fda964d26b2c89a2af4/textures/Boda%20Amanda%20%26%20Paula%20-25.webp'
+        )
+      ),
+      // FOOTER
       loader.loadAsync(
         githubToJsDelivr(
           'https://github.com/illysito/amorenelaire/blob/5317c1c44dd6a16c268cb3c01682b6a72b9f425e/textures/Footer.jpg'
@@ -419,84 +549,106 @@ export default class WorldHome {
     ])
 
     const texturesBack = await Promise.all([
-      // Pau
-      // loader.loadAsync(
-      //   githubToJsDelivr(
-      //     'https://github.com/illysito/amorenelaire/blob/14313651f9b1110aa4ec9d46ead45adea22942d9/textures/AmorenelAirePaulaPRUEBA-13.jpg'
-      //   )
-      // ),
+      // HERO
       loader.loadAsync(
         githubToJsDelivr(
-          'https://github.com/illysito/amorenelaire/blob/004bdb4558f4ae27e31914534170fab3c14034f2/textures/AmorenelAireHERO3.jpg'
+          'https://github.com/illysito/amorenelaire/blob/ee742482720042cb40c20cf0640d60043ef8e0da/textures/AmorenelAireHeroGradient-4_-%20copia%203.jpg'
         )
       ),
-
+      // CLAIM
+      loader.loadAsync(
+        githubToJsDelivr(
+          'https://github.com/illysito/amorenelaire/blob/2f4598679b420ad583a859884c6539ed00d8143e/textures/IMG_7695.jpeg'
+        )
+      ),
+      // WEDDINGS
       // Zoa x Diego
       loader.loadAsync(
         githubToJsDelivr(
-          'https://github.com/illysito/amorenelaire/blob/9e43d2cbf191e1bad96c1e22e30f890dd6e1768e/textures/Z%26D_preview-12.webp'
+          'https://github.com/illysito/amorenelaire/blob/fd553573ce0c483baa0da9e6010e96fa6792c9e0/textures/BlackBG.png'
         )
       ),
       loader.loadAsync(
         githubToJsDelivr(
-          'https://github.com/illysito/amorenelaire/blob/9e43d2cbf191e1bad96c1e22e30f890dd6e1768e/textures/Z%26D_preview-3.webp'
+          'https://github.com/illysito/amorenelaire/blob/fd553573ce0c483baa0da9e6010e96fa6792c9e0/textures/BlackBG.png'
         )
       ),
       // Amanda x Paula
       loader.loadAsync(
         githubToJsDelivr(
-          'https://github.com/illysito/amorenelaire/blob/9e43d2cbf191e1bad96c1e22e30f890dd6e1768e/textures/Boda%20Amanda%20%26%20Paula%20-39.webp'
+          'https://github.com/illysito/amorenelaire/blob/fd553573ce0c483baa0da9e6010e96fa6792c9e0/textures/BlackBG.png'
         )
       ),
       loader.loadAsync(
         githubToJsDelivr(
-          'https://github.com/illysito/amorenelaire/blob/9e43d2cbf191e1bad96c1e22e30f890dd6e1768e/textures/Boda%20Amanda%20%26%20Paula%20-80.webp'
+          'https://github.com/illysito/amorenelaire/blob/fd553573ce0c483baa0da9e6010e96fa6792c9e0/textures/BlackBG.png'
         )
       ),
       // Conchi x Adrian
       loader.loadAsync(
         githubToJsDelivr(
-          'https://github.com/illysito/amorenelaire/blob/9e43d2cbf191e1bad96c1e22e30f890dd6e1768e/textures/Adria%CC%81n%20%26%20Conchi-1059.webp'
+          'https://github.com/illysito/amorenelaire/blob/fd553573ce0c483baa0da9e6010e96fa6792c9e0/textures/BlackBG.png'
         )
       ),
       loader.loadAsync(
         githubToJsDelivr(
-          'https://github.com/illysito/amorenelaire/blob/9e43d2cbf191e1bad96c1e22e30f890dd6e1768e/textures/Adria%CC%81n%20%26%20Conchi-574.webp'
+          'https://github.com/illysito/amorenelaire/blob/fd553573ce0c483baa0da9e6010e96fa6792c9e0/textures/BlackBG.png'
         )
       ),
       loader.loadAsync(
         githubToJsDelivr(
-          'https://github.com/illysito/amorenelaire/blob/9e43d2cbf191e1bad96c1e22e30f890dd6e1768e/textures/Adria%CC%81n%20%26%20Conchi-574.webp'
+          'https://github.com/illysito/amorenelaire/blob/fd553573ce0c483baa0da9e6010e96fa6792c9e0/textures/BlackBG.png'
         )
       ),
       // Miri x Joan
       loader.loadAsync(
         githubToJsDelivr(
-          'https://github.com/illysito/amorenelaire/blob/9e43d2cbf191e1bad96c1e22e30f890dd6e1768e/textures/BODA_M%26J-473%20(1).webp'
+          'https://github.com/illysito/amorenelaire/blob/fd553573ce0c483baa0da9e6010e96fa6792c9e0/textures/BlackBG.png'
         )
       ),
       loader.loadAsync(
         githubToJsDelivr(
-          'https://github.com/illysito/amorenelaire/blob/9e43d2cbf191e1bad96c1e22e30f890dd6e1768e/textures/BODA_M%26J-473%20(1).webp'
+          'https://github.com/illysito/amorenelaire/blob/fd553573ce0c483baa0da9e6010e96fa6792c9e0/textures/BlackBG.png'
         )
       ),
       loader.loadAsync(
         githubToJsDelivr(
-          'https://github.com/illysito/amorenelaire/blob/9e43d2cbf191e1bad96c1e22e30f890dd6e1768e/textures/BODA_M%26J-473%20(1).webp'
+          'https://github.com/illysito/amorenelaire/blob/fd553573ce0c483baa0da9e6010e96fa6792c9e0/textures/BlackBG.png'
         )
       ),
       loader.loadAsync(
         githubToJsDelivr(
-          'https://github.com/illysito/amorenelaire/blob/9e43d2cbf191e1bad96c1e22e30f890dd6e1768e/textures/Boda%20Amanda%20%26%20Paula%20-80.webp'
+          'https://github.com/illysito/amorenelaire/blob/fd553573ce0c483baa0da9e6010e96fa6792c9e0/textures/BlackBG.png'
         )
       ),
-      // Conchi x Adrian
+      // SERVICES
       loader.loadAsync(
         githubToJsDelivr(
-          'https://github.com/illysito/amorenelaire/blob/9e43d2cbf191e1bad96c1e22e30f890dd6e1768e/textures/Adria%CC%81n%20%26%20Conchi-1059.webp'
+          'https://github.com/illysito/amorenelaire/blob/2f4598679b420ad583a859884c6539ed00d8143e/textures/IMG_7695.jpeg'
         )
       ),
-      // Footer
+      // TESTIMONIALS
+      loader.loadAsync(
+        githubToJsDelivr(
+          'https://github.com/illysito/amorenelaire/blob/899d82aa4ed6674de27b2c50dc29605add36efda/textures/Testimonials-2-24.png'
+        )
+      ),
+      loader.loadAsync(
+        githubToJsDelivr(
+          'https://github.com/illysito/amorenelaire/blob/899d82aa4ed6674de27b2c50dc29605add36efda/textures/Testimonials-2-26.png'
+        )
+      ),
+      loader.loadAsync(
+        githubToJsDelivr(
+          'https://github.com/illysito/amorenelaire/blob/899d82aa4ed6674de27b2c50dc29605add36efda/textures/Testimonials-2-25.png'
+        )
+      ),
+      loader.loadAsync(
+        githubToJsDelivr(
+          'https://github.com/illysito/amorenelaire/blob/899d82aa4ed6674de27b2c50dc29605add36efda/textures/Testimonials-2-27.png'
+        )
+      ),
+      // FOOTER
       loader.loadAsync(
         githubToJsDelivr(
           'https://github.com/illysito/amorenelaire/blob/5317c1c44dd6a16c268cb3c01682b6a72b9f425e/textures/Footer.jpg'
@@ -504,13 +656,49 @@ export default class WorldHome {
       ),
     ])
 
-    return { perlin, texturesBack, texturesFront }
+    const servicesTextures = await Promise.all([
+      // HERO
+      loader.loadAsync(
+        githubToJsDelivr(
+          'https://github.com/illysito/amorenelaire/blob/2f4598679b420ad583a859884c6539ed00d8143e/textures/IMG_7695.jpeg'
+        )
+      ),
+      // CLAIM
+      loader.loadAsync(
+        githubToJsDelivr(
+          'https://github.com/illysito/amorenelaire/blob/fd553573ce0c483baa0da9e6010e96fa6792c9e0/textures/IMG_6591.jpeg'
+        )
+      ),
+      // WEDDINGS
+      // Zoa x Diego
+      loader.loadAsync(
+        githubToJsDelivr(
+          'https://github.com/illysito/amorenelaire/blob/2f4598679b420ad583a859884c6539ed00d8143e/textures/IMG_7695.jpeg'
+        )
+      ),
+      loader.loadAsync(
+        githubToJsDelivr(
+          'https://github.com/illysito/amorenelaire/blob/fd553573ce0c483baa0da9e6010e96fa6792c9e0/textures/IMG_6591.jpeg'
+        )
+      ),
+      // Amanda x Paula
+      loader.loadAsync(
+        githubToJsDelivr(
+          'https://github.com/illysito/amorenelaire/blob/2f4598679b420ad583a859884c6539ed00d8143e/textures/IMG_7695.jpeg'
+        )
+      ),
+    ])
+
+    return { perlin, texturesBack, texturesFront, servicesTextures }
   }
 
   async addImages() {
-    const { perlin, texturesBack, texturesFront } = await this.loadTextures()
+    const { perlin, texturesBack, texturesFront, servicesTextures } =
+      await this.loadTextures()
 
+    this.serviceTexturesGlobal = servicesTextures
     const parameters = [
+      // HERO
       {
         amp: 18,
         freq: 6,
@@ -519,7 +707,10 @@ export default class WorldHome {
         needsSwitch: true,
         edgeIsDown: true,
         needsDistortion: true,
+        warpFactor: 0.0,
+        radiusMult: 1.2,
       },
+      // CLAIM
       {
         amp: 2,
         freq: 3,
@@ -528,6 +719,20 @@ export default class WorldHome {
         needsSwitch: false,
         edgeIsDown: false,
         needsDistortion: false,
+        warpFactor: 0.1,
+        radiusMult: 4.4,
+      },
+      // WEDDINGS
+      {
+        amp: 2,
+        freq: 3,
+        offset: 2.14,
+        offsetFactor: 2.52,
+        needsSwitch: false,
+        edgeIsDown: false,
+        needsDistortion: false,
+        warpFactor: 0.0,
+        radiusMult: 1.2,
       },
       {
         amp: 3,
@@ -537,6 +742,8 @@ export default class WorldHome {
         needsSwitch: false,
         edgeIsDown: false,
         needsDistortion: false,
+        warpFactor: 0.0,
+        radiusMult: 1.2,
       },
       {
         amp: 2.5,
@@ -546,6 +753,8 @@ export default class WorldHome {
         needsSwitch: false,
         edgeIsDown: false,
         needsDistortion: false,
+        warpFactor: 0.0,
+        radiusMult: 1.2,
       },
       {
         amp: 2,
@@ -555,6 +764,8 @@ export default class WorldHome {
         needsSwitch: false,
         edgeIsDown: false,
         needsDistortion: false,
+        warpFactor: 0.0,
+        radiusMult: 1.2,
       },
       {
         amp: 3,
@@ -564,6 +775,8 @@ export default class WorldHome {
         needsSwitch: false,
         edgeIsDown: false,
         needsDistortion: false,
+        warpFactor: 0.0,
+        radiusMult: 1.2,
       },
       {
         amp: 2.5,
@@ -573,6 +786,8 @@ export default class WorldHome {
         needsSwitch: false,
         edgeIsDown: false,
         needsDistortion: false,
+        warpFactor: 0.0,
+        radiusMult: 1.2,
       },
       {
         amp: 2.5,
@@ -582,6 +797,8 @@ export default class WorldHome {
         needsSwitch: false,
         edgeIsDown: false,
         needsDistortion: false,
+        warpFactor: 0.0,
+        radiusMult: 1.2,
       },
       {
         amp: 2.5,
@@ -591,6 +808,8 @@ export default class WorldHome {
         needsSwitch: false,
         edgeIsDown: false,
         needsDistortion: false,
+        warpFactor: 0.0,
+        radiusMult: 1.2,
       },
       {
         amp: 2.5,
@@ -600,6 +819,8 @@ export default class WorldHome {
         needsSwitch: false,
         edgeIsDown: false,
         needsDistortion: false,
+        warpFactor: 0.0,
+        radiusMult: 1.2,
       },
       {
         amp: 2.5,
@@ -609,6 +830,8 @@ export default class WorldHome {
         needsSwitch: false,
         edgeIsDown: false,
         needsDistortion: false,
+        warpFactor: 0.0,
+        radiusMult: 1.2,
       },
       {
         amp: 2.5,
@@ -618,6 +841,32 @@ export default class WorldHome {
         needsSwitch: false,
         edgeIsDown: false,
         needsDistortion: false,
+        warpFactor: 0.0,
+        radiusMult: 1.2,
+      },
+      // SERVICES
+      {
+        amp: 2,
+        freq: 3,
+        offset: 2.14,
+        offsetFactor: 2.52,
+        needsSwitch: false,
+        edgeIsDown: false,
+        needsDistortion: false,
+        warpFactor: 0.1,
+        radiusMult: 4.4,
+      },
+      // TESTIMONIALS
+      {
+        amp: 2.5,
+        freq: 3,
+        offset: 4.14,
+        offsetFactor: 2.52,
+        needsSwitch: false,
+        edgeIsDown: false,
+        needsDistortion: false,
+        warpFactor: 0.0,
+        radiusMult: 1.2,
       },
       {
         amp: 2.5,
@@ -627,8 +876,32 @@ export default class WorldHome {
         needsSwitch: false,
         edgeIsDown: false,
         needsDistortion: false,
+        warpFactor: 0.0,
+        radiusMult: 1.2,
       },
-      // Footer
+      {
+        amp: 2.5,
+        freq: 3,
+        offset: 4.14,
+        offsetFactor: 2.52,
+        needsSwitch: false,
+        edgeIsDown: false,
+        needsDistortion: false,
+        warpFactor: 0.0,
+        radiusMult: 1.2,
+      },
+      {
+        amp: 2.5,
+        freq: 3,
+        offset: 4.14,
+        offsetFactor: 2.52,
+        needsSwitch: false,
+        edgeIsDown: false,
+        needsDistortion: false,
+        warpFactor: 0.0,
+        radiusMult: 1.2,
+      },
+      // FOOTER
       {
         amp: 5.5,
         freq: 6,
@@ -637,14 +910,18 @@ export default class WorldHome {
         needsSwitch: true,
         edgeIsDown: false,
         needsDistortion: true,
+        warpFactor: 0.0,
+        radiusMult: 1.2,
       },
     ]
 
     this.imageStore = this.domImageWrappers.map((img, index) => {
-      const actualImg = img.querySelector('img')
+      const texture = texturesFront[index]
+      const source = texture.image
+
       const imageResolution = new THREE.Vector2(
-        actualImg.naturalWidth,
-        actualImg.naturalHeight
+        texture.isVideoTexture ? source.videoWidth : source.width,
+        texture.isVideoTexture ? source.videoHeight : source.height
       )
       // console.log('image RES:', imageResolution.x, imageResolution.y)
 
@@ -672,7 +949,8 @@ export default class WorldHome {
           u_edgeIsDown: { value: parameters[index].edgeIsDown },
           u_needsDistortion: { value: parameters[index].needsDistortion },
           u_needsSwitch: { value: parameters[index].needsSwitch },
-          u_warpFactor: { value: 0.0 },
+          u_warpFactor: { value: parameters[index].warpFactor },
+          u_radiusMultiplier: { value: parameters[index].radiusMult },
           u_scroll: { value: 0.0 },
           u_mouseX: { value: 0.0 },
           u_mouseY: { value: 0.0 },
@@ -699,7 +977,7 @@ export default class WorldHome {
         targetMouseX: 0.5,
         targetMouseY: 0.5,
 
-        warpFactor: 0.0,
+        warpFactor: parameters[index].warpFactor,
 
         isVisible: true,
       }
@@ -719,161 +997,4 @@ export default class WorldHome {
       item.mesh.position.y = -rect.top + this.h / 2 - rect.height / 2
     })
   }
-
-  //#region GSAP
-  // gsap
-  // gsap() {
-  //   const dur = 1.2
-  //   const offsetColors = [0.0, 0.0, 0.0]
-
-  //   this.domImageWrappers.forEach((img, index) => {
-  //     img.addEventListener('mouseenter', () => {
-  //       const randomIndex = Math.floor(Math.random() * offsetColors.length)
-  //       const randomOffset = 0.02 + Math.random() * 0.08
-  //       offsetColors[randomIndex] = randomOffset
-  //       const tl = gsap.timeline({
-  //         onComplete: () => {
-  //           offsetColors.forEach((_, i) => {
-  //             offsetColors[i] = 0.0
-  //           })
-  //         },
-  //       })
-
-  //       tl.to(this.imageStore[index].mesh.material.uniforms.u_offset, {
-  //         value: 1,
-  //         duration: dur,
-  //         ease: 'power3.inOut',
-  //       })
-  //         .to(
-  //           this.imageStore[index].mesh.material.uniforms.u_red,
-  //           {
-  //             value: offsetColors[0],
-  //             duration: dur / 2,
-  //             ease: 'power2.inOut',
-  //             onComplete: () => {
-  //               gsap.to(this.imageStore[index].mesh.material.uniforms.u_red, {
-  //                 value: 0,
-  //                 duration: dur / 2,
-  //                 ease: 'power2.inOut',
-  //               })
-  //             },
-  //           },
-  //           '<0'
-  //         )
-  //         .to(
-  //           [this.imageStore[index].mesh.material.uniforms.u_green],
-  //           {
-  //             value: offsetColors[1],
-  //             duration: dur / 2,
-  //             ease: 'power2.inOut',
-  //             onComplete: () => {
-  //               gsap.to(this.imageStore[index].mesh.material.uniforms.u_green, {
-  //                 value: 0,
-  //                 duration: dur / 2,
-  //                 ease: 'power2.inOut',
-  //               })
-  //             },
-  //           },
-  //           '<0'
-  //         )
-  //         .to(
-  //           this.imageStore[index].mesh.material.uniforms.u_blue,
-  //           {
-  //             value: offsetColors[2],
-  //             duration: dur / 2,
-  //             ease: 'power2.inOut',
-  //             onComplete: () => {
-  //               gsap.to(this.imageStore[index].mesh.material.uniforms.u_blue, {
-  //                 value: 0,
-  //                 duration: dur / 2,
-  //                 ease: 'power2.inOut',
-  //               })
-  //             },
-  //           },
-  //           '<0'
-  //         )
-  //     })
-
-  //     img.addEventListener('mouseleave', () => {
-  //       const randomIndex = Math.floor(Math.random() * offsetColors.length)
-  //       offsetColors[randomIndex] = 0.1
-  //       const tl = gsap.timeline({
-  //         onComplete: () => {
-  //           offsetColors.forEach((_, i) => {
-  //             offsetColors[i] = 0.0
-  //           })
-  //         },
-  //       })
-  //       tl.to(this.imageStore[index].mesh.material.uniforms.u_offset, {
-  //         value: 0,
-  //         duration: dur,
-  //         ease: 'power3.inOut',
-  //       })
-  //         .to(
-  //           this.imageStore[index].mesh.material.uniforms.u_red,
-  //           {
-  //             value: offsetColors[0],
-  //             duration: dur / 2,
-  //             ease: 'power2.inOut',
-  //             onComplete: () => {
-  //               gsap.to(this.imageStore[index].mesh.material.uniforms.u_red, {
-  //                 value: 0,
-  //                 duration: dur / 2,
-  //                 ease: 'power2.inOut',
-  //               })
-  //             },
-  //           },
-  //           '<0'
-  //         )
-  //         .to(
-  //           this.imageStore[index].mesh.material.uniforms.u_green,
-  //           {
-  //             value: offsetColors[1],
-  //             duration: dur / 2,
-  //             ease: 'power2.inOut',
-  //             onComplete: () => {
-  //               gsap.to(this.imageStore[index].mesh.material.uniforms.u_green, {
-  //                 value: 0,
-  //                 duration: dur / 2,
-  //                 ease: 'power2.inOut',
-  //               })
-  //             },
-  //           },
-  //           '<0'
-  //         )
-  //         .to(
-  //           this.imageStore[index].mesh.material.uniforms.u_blue,
-  //           {
-  //             value: offsetColors[2],
-  //             duration: dur / 2,
-  //             ease: 'power2.inOut',
-  //             onComplete: () => {
-  //               gsap.to(this.imageStore[index].mesh.material.uniforms.u_blue, {
-  //                 value: 0,
-  //                 duration: dur / 2,
-  //                 ease: 'power2.inOut',
-  //               })
-  //             },
-  //           },
-  //           '<0'
-  //         )
-  //     })
-  //   })
-
-  //   // navLink.addEventListener('mouseenter', () => {
-  //   //   gsap.to(this.mainMesh.material.uniforms.u_offset, {
-  //   //     value: 1,
-  //   //     duration: 1.4 * dur,
-  //   //     ease: 'power2.inOut',
-  //   //   })
-  //   // })
-  //   // navLink.addEventListener('mouseleave', () => {
-  //   //   gsap.to(this.mainMesh.material.uniforms.u_offset, {
-  //   //     value: 0,
-  //   //     duration: 1.4 * dur,
-  //   //     ease: 'power2.inOut',
-  //   //   })
-  //   // })
-  // }
-  //#endregion
 }

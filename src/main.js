@@ -1,3 +1,5 @@
+import button from './features/motion/button'
+import hovers from './features/motion/hovers_HOME'
 import logoMotion from './features/motion/logoMotion'
 import menu from './features/motion/menu'
 import scroll_hero from './features/motion/scroll_HOME'
@@ -19,6 +21,8 @@ function runHomeFunctions() {
   logoMotion()
   menu()
   scroll_hero()
+  hovers()
+  button()
 }
 
 const body = document.body

@@ -9,11 +9,42 @@ function menu() {
   const heroSection = document.querySelector('.hero__section')
   const canvasSection = document.querySelector('.canvas__section')
 
+  const maxScroll =
+    document.documentElement.scrollHeight - 2 * window.innerHeight
+
   let isMenuOpen = false
   let isClickEnabled = true
 
+  let black = '#302f2f'
+  let green = '#e7fe53'
+
+  // let activeColor = green
+  let passiveColor = green
+  let activeColor = black
+  let backgroundColor = green
+
+  function chooseLinesColor() {
+    const scroll = window.scrollY
+    if (scroll > 600) {
+      passiveColor = black
+    } else {
+      passiveColor = green
+    }
+
+    if (scroll > maxScroll) {
+      activeColor = green
+      backgroundColor = black
+    } else {
+      activeColor = black
+      backgroundColor = green
+    }
+  }
+
   function openMenu() {
     isClickEnabled = false
+    gsap.set(menuSection, {
+      backgroundColor: backgroundColor,
+    })
     gsap.to(logo, {
       opacity: 0,
       duration: 0.8,
@@ -43,14 +74,14 @@ function menu() {
       rotate: 45,
       delay: 0.2,
       duration: 0.6,
-      backgroundColor: '#302f2f',
+      backgroundColor: activeColor,
     })
     gsap.to(lines[1], {
       y: -3,
       rotate: 135,
       delay: 0.2,
       duration: 0.6,
-      backgroundColor: '#302f2f',
+      backgroundColor: activeColor,
     })
   }
 
@@ -86,14 +117,14 @@ function menu() {
       delay: 0.2,
       rotate: 180,
       duration: 0.6,
-      backgroundColor: '#e7fe53',
+      backgroundColor: passiveColor,
     })
     gsap.to(lines[1], {
       y: 0,
       delay: 0.2,
       rotate: 180,
       duration: 0.6,
-      backgroundColor: '#e7fe53',
+      backgroundColor: passiveColor,
     })
   }
 
@@ -147,6 +178,7 @@ function menu() {
 
   menuButton.addEventListener('click', () => {
     if (!isClickEnabled) return
+    chooseLinesColor()
     if (!isMenuOpen) {
       openMenu()
     } else {

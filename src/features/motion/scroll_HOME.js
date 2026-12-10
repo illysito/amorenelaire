@@ -6,7 +6,7 @@ gsap.registerPlugin(ScrollTrigger)
 const claimLines = [...document.querySelectorAll('.claim-h')]
 const heroSection = document.querySelector('.hero__section')
 
-const miniClaimLines = [...document.querySelectorAll('.hero-p')]
+// const miniClaimLines = [...document.querySelectorAll('.hero-p')]
 
 const subClaimLines = [...document.querySelectorAll('.claim-sub-h')]
 const claimSection = document.querySelector('.claim__section')
@@ -35,19 +35,19 @@ function scroll_hero() {
     })
   })
 
-  miniClaimLines.forEach((line) => {
-    gsap.to(line, {
-      yPercent: 100,
-      ease: 'power3.out',
-      scrollTrigger: {
-        trigger: heroSection,
-        start: 'bottom 99%',
-        end: 'bottom 60%',
-        scrub: 1.2,
-        // markers: true,
-      },
-    })
-  })
+  // miniClaimLines.forEach((line) => {
+  //   gsap.to(line, {
+  //     yPercent: 100,
+  //     ease: 'power3.out',
+  //     scrollTrigger: {
+  //       trigger: heroSection,
+  //       start: 'bottom 99%',
+  //       end: 'bottom 60%',
+  //       scrub: 1.2,
+  //       // markers: true,
+  //     },
+  //   })
+  // })
 
   subClaimLines.forEach((line) => {
     gsap.to(line, {
