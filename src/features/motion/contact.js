@@ -42,6 +42,78 @@ function contact() {
       })
     })
   })
+
+  const form = document.querySelector('#contact-form')
+  const button = document.querySelector('#form-submit-button')
+
+  button.addEventListener('click', (e) => {
+    e.preventDefault()
+
+    form.requestSubmit()
+  })
+
+  const wrapper = form.closest('.w-form')
+
+  const success = wrapper.querySelector('.w-form-done')
+  const error = wrapper.querySelector('.w-form-fail')
+
+  function onSuccess() {
+    console.log('Form successfully submitted!')
+
+    gsap.to('.form-success', {
+      xPercent: -112,
+      opacity: 1,
+      duration: 1.2,
+      ease: 'expo.inOut',
+      onComplete: () => {
+        form.reset()
+        gsap.to('.form-success', {
+          delay: 2,
+          xPercent: 0,
+          opacity: 1,
+          duration: 1.2,
+          ease: 'expo.inOut',
+        })
+      },
+    })
+  }
+
+  function onError() {
+    console.log('Submission failed!')
+
+    gsap.to('.form-fail', {
+      xPercent: -112,
+      opacity: 1,
+      duration: 1.2,
+      ease: 'expo.inOut',
+      onComplete: () => {
+        gsap.to('.form-fail', {
+          delay: 4,
+          xPercent: 0,
+          opacity: 1,
+          duration: 1.2,
+          ease: 'expo.inOut',
+        })
+      },
+    })
+  }
+
+  function observeState(el, callback) {
+    const observer = new MutationObserver(() => {
+      if (el.style.display === 'block') {
+        el.style.display = 'none'
+        callback()
+      }
+    })
+
+    observer.observe(el, {
+      attributes: true,
+      attributeFilter: ['style'],
+    })
+  }
+
+  observeState(success, onSuccess)
+  observeState(error, onError)
 }
 
 export default contact

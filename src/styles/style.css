@@ -59,3 +59,21 @@
 .dropdown-field option:checked {
   background-color: #ffd1d3;
 }
+
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active {
+  -webkit-text-fill-color: #e7fe53 !important;
+  transition: background-color 99999s ease-in-out 0s;
+  caret-color: #fffde9;
+}
+
+#contact-form {
+  display: flex !important;
+}
+
+.w-form-done,
+.w-form-fail {
+  display: none !important;
+}

@@ -17,9 +17,9 @@ function button() {
   function chooseButtonColors() {
     if (document.body.classList.contains('body__contact')) {
       buttonColor = white
-      buttonActiveColor = black
+      buttonActiveColor = green
       buttonTextColor = black
-      buttonTextActiveColor = white
+      buttonTextActiveColor = black
     } else {
       buttonColor = green
       buttonActiveColor = pink
