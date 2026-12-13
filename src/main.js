@@ -45,6 +45,12 @@ async function runOrganizacionIntegralFunctions() {
   menu()
 }
 
+async function runLabFunctions() {
+  const { default: lab } = await import('./features/motion/lab')
+
+  lab()
+}
+
 async function runContactFunctions() {
   const { default: contact } = await import('./features/motion/contact')
 
@@ -59,6 +65,9 @@ const body = document.body
 if (body.classList.contains('body__home')) runHomeFunctions()
 if (body.classList.contains('body__organizacion')) {
   runOrganizacionIntegralFunctions()
+}
+if (body.classList.contains('body__lab')) {
+  runLabFunctions()
 }
 if (body.classList.contains('body__contact')) {
   runContactFunctions()
