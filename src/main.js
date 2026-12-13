@@ -1,22 +1,30 @@
+// GENERAL
 import button from './features/motion/button'
-import hovers from './features/motion/hovers_HOME'
 import logoMotion from './features/motion/logoMotion'
 import menu from './features/motion/menu'
-import scroll_hero from './features/motion/scroll_HOME'
-import worldHomeAdan from './features/world/adanMoreno/world'
-import worldHome from './features/world/worldHome'
 
 import './styles/style.css'
 
 console.log('El ammmmmmorsito esta en el aire!')
 
 //#region Adan Moreno
-function runAdanMorenoWorld() {
+async function runAdanMorenoWorld() {
+  const { default: worldHomeAdan } = await import(
+    './features/world/adanMoreno/world'
+  )
   worldHomeAdan()
 }
 //#endregion
 
-function runHomeFunctions() {
+// HOME
+async function runHomeFunctions() {
+  const { default: worldHome } = await import('./features/world/worldHome')
+  // const { default: logoMotion } = await import('./features/motion/logoMotion')
+  // const { default: menu } = await import('./features/motion/menu')
+  const { default: scroll_hero } = await import('./features/motion/scroll_HOME')
+  const { default: hovers } = await import('./features/motion/hovers_HOME')
+  // const { default: button } = await import('./features/motion/button')
+
   new worldHome()
   logoMotion()
   menu()
@@ -25,7 +33,34 @@ function runHomeFunctions() {
   button()
 }
 
+// SERVICIOS
+
+// ORGANIZACION INTEGRAL
+async function runOrganizacionIntegralFunctions() {
+  const { default: organizacionIntegralSVG } = await import(
+    './features/servicios/organizacionIntegral'
+  )
+
+  organizacionIntegralSVG()
+  menu()
+}
+
+async function runContactFunctions() {
+  const { default: contact } = await import('./features/motion/contact')
+
+  menu()
+  contact()
+  button()
+  logoMotion()
+}
+
 const body = document.body
 
 if (body.classList.contains('body__home')) runHomeFunctions()
+if (body.classList.contains('body__organizacion')) {
+  runOrganizacionIntegralFunctions()
+}
+if (body.classList.contains('body__contact')) {
+  runContactFunctions()
+}
 if (body.classList.contains('adan-moreno')) runAdanMorenoWorld()

@@ -1,4 +1,5 @@
 import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/src/all'
 import * as THREE from 'three'
 
 import frag from './shaders/homeFrag'
@@ -10,6 +11,8 @@ const dpr = Math.min(window.devicePixelRatio || 1, 2)
 const mousetrack = document.querySelector('.mousetrack-container')
 const mousetrackPs = mousetrack.querySelectorAll('.mousetrack-p')
 const valueWrappers = [...document.querySelectorAll('.value-wrapper')]
+
+gsap.registerPlugin(ScrollTrigger)
 
 function githubToJsDelivr(permalink) {
   return permalink
@@ -278,6 +281,19 @@ export default class WorldHome {
         console.log(index)
       })
     })
+
+    // const claimSection = document.querySelector('.claim__section')
+    // if (this.imageStore) {
+    //   gsap.to(this.imageStore[1], {
+    //     warpFactor: 0.108,
+    //     scrollTrigger: {
+    //       trigger: claimSection,
+    //       start: 'top bottom',
+    //       end: 'top top',
+    //       markers: true,
+    //     },
+    //   })
+    // }
   }
 
   resize() {
@@ -573,61 +589,61 @@ export default class WorldHome {
       // Zoa x Diego
       loader.loadAsync(
         githubToJsDelivr(
-          'https://github.com/illysito/amorenelaire/blob/fd553573ce0c483baa0da9e6010e96fa6792c9e0/textures/BlackBG.png'
+          'https://github.com/illysito/amorenelaire/blob/dacd288aeee9687da773840962134ba9735a55e3/textures/Footer.jpg'
         )
       ),
       loader.loadAsync(
         githubToJsDelivr(
-          'https://github.com/illysito/amorenelaire/blob/fd553573ce0c483baa0da9e6010e96fa6792c9e0/textures/BlackBG.png'
+          'https://github.com/illysito/amorenelaire/blob/dacd288aeee9687da773840962134ba9735a55e3/textures/Footer.jpg'
         )
       ),
       // Amanda x Paula
       loader.loadAsync(
         githubToJsDelivr(
-          'https://github.com/illysito/amorenelaire/blob/fd553573ce0c483baa0da9e6010e96fa6792c9e0/textures/BlackBG.png'
+          'https://github.com/illysito/amorenelaire/blob/dacd288aeee9687da773840962134ba9735a55e3/textures/Footer.jpg'
         )
       ),
       loader.loadAsync(
         githubToJsDelivr(
-          'https://github.com/illysito/amorenelaire/blob/fd553573ce0c483baa0da9e6010e96fa6792c9e0/textures/BlackBG.png'
+          'https://github.com/illysito/amorenelaire/blob/dacd288aeee9687da773840962134ba9735a55e3/textures/Footer.jpg'
         )
       ),
       // Conchi x Adrian
       loader.loadAsync(
         githubToJsDelivr(
-          'https://github.com/illysito/amorenelaire/blob/fd553573ce0c483baa0da9e6010e96fa6792c9e0/textures/BlackBG.png'
+          'https://github.com/illysito/amorenelaire/blob/dacd288aeee9687da773840962134ba9735a55e3/textures/Footer.jpg'
         )
       ),
       loader.loadAsync(
         githubToJsDelivr(
-          'https://github.com/illysito/amorenelaire/blob/fd553573ce0c483baa0da9e6010e96fa6792c9e0/textures/BlackBG.png'
+          'https://github.com/illysito/amorenelaire/blob/dacd288aeee9687da773840962134ba9735a55e3/textures/Footer.jpg'
         )
       ),
       // Conchi & Adrián - vestido BN
       loader.loadAsync(
         githubToJsDelivr(
-          'https://github.com/illysito/amorenelaire/blob/fd553573ce0c483baa0da9e6010e96fa6792c9e0/textures/BlackBG.png'
+          'https://github.com/illysito/amorenelaire/blob/dacd288aeee9687da773840962134ba9735a55e3/textures/Footer.jpg'
         )
       ),
       // Miri x Joan
       loader.loadAsync(
         githubToJsDelivr(
-          'https://github.com/illysito/amorenelaire/blob/fd553573ce0c483baa0da9e6010e96fa6792c9e0/textures/BlackBG.png'
+          'https://github.com/illysito/amorenelaire/blob/dacd288aeee9687da773840962134ba9735a55e3/textures/Footer.jpg'
         )
       ),
       loader.loadAsync(
         githubToJsDelivr(
-          'https://github.com/illysito/amorenelaire/blob/fd553573ce0c483baa0da9e6010e96fa6792c9e0/textures/BlackBG.png'
+          'https://github.com/illysito/amorenelaire/blob/dacd288aeee9687da773840962134ba9735a55e3/textures/Footer.jpg'
         )
       ),
       loader.loadAsync(
         githubToJsDelivr(
-          'https://github.com/illysito/amorenelaire/blob/fd553573ce0c483baa0da9e6010e96fa6792c9e0/textures/BlackBG.png'
+          'https://github.com/illysito/amorenelaire/blob/dacd288aeee9687da773840962134ba9735a55e3/textures/Footer.jpg'
         )
       ),
       loader.loadAsync(
         githubToJsDelivr(
-          'https://github.com/illysito/amorenelaire/blob/fd553573ce0c483baa0da9e6010e96fa6792c9e0/textures/BlackBG.png'
+          'https://github.com/illysito/amorenelaire/blob/dacd288aeee9687da773840962134ba9735a55e3/textures/Footer.jpg'
         )
       ),
       // SERVICES

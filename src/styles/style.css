@@ -6,3 +6,56 @@
   width: 100%;
   height: 100%;
 }
+
+.dropdown-field,
+.dropdown-field::picker(select) {
+  appearance: base-select;
+  border-radius: 0;
+}
+
+.txt-field:focus {
+  outline: none;
+  box-shadow: none;
+  border-color: #fffde9;
+}
+
+.txt-field option[value=''] {
+  display: none;
+}
+
+.dropdown-field:focus {
+  outline: none;
+  box-shadow: none;
+  border-color: #fffde9;
+}
+
+.dropdown-field::picker-icon {
+  position: absolute;
+  right: 0;
+  color: #fffde9;
+}
+
+.dropdown-field::picker(select) {
+  background: #fffde9;
+  color: #202020;
+  border: 1px solid #202020;
+  border-radius: 8px;
+  padding: 0px;
+  margin-top: 8px;
+}
+
+.dropdown-field option {
+  font-family: inherit;
+  padding: 8px 8px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.dropdown-field option:hover,
+.dropdown-field option:focus {
+  background-color: #ffd1d3;
+}
+
+.dropdown-field option:checked {
+  background-color: #ffd1d3;
+}

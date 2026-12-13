@@ -18,11 +18,14 @@ function menu() {
   let black = '#302f2f'
   let green = '#e7fe53'
   let pink = '#ffd1d3'
+  let white = '#fffde9'
 
   // let activeColor = green
   let passiveColor = green
   let activeColor = black
   let backgroundColor = green
+
+  // Orchestation of active colors
 
   function chooseLinesColor() {
     const scroll = window.scrollY
@@ -30,6 +33,9 @@ function menu() {
       passiveColor = black
     } else {
       passiveColor = green
+      if (document.body.classList.contains('body__contact')) {
+        passiveColor = white
+      }
     }
 
     if (scroll > maxScroll) {
@@ -55,7 +61,14 @@ function menu() {
       duration: 2,
       ease: 'expo.inOut',
     })
-    gsap.to([canvasSection, heroSection], {
+    if (canvasSection) {
+      gsap.to(canvasSection, {
+        delay: 0.2,
+        y: 10,
+        duration: 1.2,
+      })
+    }
+    gsap.to(heroSection, {
       delay: 0.2,
       y: 10,
       duration: 1.2,
@@ -88,7 +101,14 @@ function menu() {
 
   function closeMenu() {
     isClickEnabled = false
-    gsap.to([canvasSection, heroSection], {
+    if (canvasSection) {
+      gsap.to(canvasSection, {
+        delay: 0.6,
+        y: 0,
+        duration: 1.2,
+      })
+    }
+    gsap.to(heroSection, {
       delay: 0.6,
       y: 0,
       duration: 1.2,

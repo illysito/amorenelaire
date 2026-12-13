@@ -4,9 +4,30 @@ import { SplitText } from 'gsap/SplitText'
 let black = '#302f2f'
 let green = '#e7fe53'
 let pink = '#ffd1d3'
+let white = '#fffde9'
+
+let buttonColor = null
+let buttonActiveColor = null
+let buttonTextColor = null
+let buttonTextActiveColor = null
 
 function button() {
   const buttons = [...document.querySelectorAll('.cta-button')]
+
+  function chooseButtonColors() {
+    if (document.body.classList.contains('body__contact')) {
+      buttonColor = white
+      buttonActiveColor = black
+      buttonTextColor = black
+      buttonTextActiveColor = white
+    } else {
+      buttonColor = green
+      buttonActiveColor = pink
+      buttonTextColor = black
+      buttonTextActiveColor = black
+    }
+  }
+  chooseButtonColors()
 
   buttons.forEach((b) => {
     const text = b.firstElementChild
@@ -20,13 +41,13 @@ function button() {
       const tl = gsap.timeline()
 
       gsap.to(b, {
-        backgroundColor: pink,
+        backgroundColor: buttonActiveColor,
         duration: 0.32,
         ease: 'power2.out',
       })
 
       gsap.to(arrow, {
-        color: black,
+        color: buttonTextActiveColor,
         opacity: 1,
         width: 'auto',
         marginLeft: 12,
@@ -35,7 +56,7 @@ function button() {
       })
 
       tl.to(split.chars, {
-        color: black,
+        color: buttonTextActiveColor,
         y: -3,
         duration: 0.16,
         ease: 'linear',
@@ -58,13 +79,13 @@ function button() {
       const tl = gsap.timeline()
 
       gsap.to(b, {
-        backgroundColor: green,
+        backgroundColor: buttonColor,
         duration: 0.32,
         ease: 'power2.out',
       })
 
       gsap.to(arrow, {
-        color: black,
+        color: buttonTextColor,
         opacity: 0,
         width: 0,
         marginLeft: 0,
@@ -73,7 +94,7 @@ function button() {
       })
 
       tl.to(split.chars, {
-        color: black,
+        color: buttonTextColor,
         y: -3,
         duration: 0.16,
         ease: 'linear',

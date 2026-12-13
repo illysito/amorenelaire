@@ -2,6 +2,8 @@ import gsap from 'gsap'
 
 const valueWrappers = [...document.querySelectorAll('.value-wrapper')]
 const arrows = [...document.querySelectorAll('.arrow-link')]
+const categoryPs = [...document.querySelectorAll('.category-p')]
+const signatureLinks = [...document.querySelectorAll('.signature-link')]
 
 gsap.set(arrows, {
   rotate: 45,
@@ -43,6 +45,39 @@ function hovers() {
       //   backgroundColor: transparent,
       //   duration: 0.4,
       // })
+    })
+  })
+  categoryPs.forEach((p) => {
+    const wr = p.parentElement
+    p.addEventListener('mouseenter', () => {
+      gsap.to(wr, {
+        opacity: 0.8,
+        x: 4,
+        duration: 0.4,
+      })
+    })
+    p.addEventListener('mouseleave', () => {
+      gsap.to(wr, {
+        opacity: 1,
+        x: 0,
+        duration: 0.4,
+      })
+    })
+  })
+  signatureLinks.forEach((l) => {
+    l.addEventListener('mouseenter', () => {
+      gsap.to(l, {
+        opacity: 0.4,
+        // x: 4,
+        duration: 0.2,
+      })
+    })
+    l.addEventListener('mouseleave', () => {
+      gsap.to(l, {
+        opacity: 1,
+        // x: 0,
+        duration: 0.2,
+      })
     })
   })
 }
