@@ -224,6 +224,22 @@ function menu() {
       hoverCrossOut()
     }
   })
+
+  menuItems.forEach((item) => {
+    const wr = item.parentElement
+    item.addEventListener('mouseenter', () => {
+      gsap.to(wr, {
+        x: 4,
+        duration: 0.2,
+      })
+    })
+    item.addEventListener('mouseleave', () => {
+      gsap.to(wr, {
+        x: 0,
+        duration: 0.2,
+      })
+    })
+  })
 }
 
 export default menu

@@ -19,9 +19,9 @@ const valueArrows = document.querySelectorAll('.arrow-link')
 
 const metaPs = document.querySelectorAll('.meta-p')
 
-const imageWrappers = [
-  ...document.querySelectorAll('.content-img-wrapper.is--gallery'),
-]
+// const imageWrappers = [
+//   ...document.querySelectorAll('.content-img-wrapper.is--gallery'),
+// ]
 const gallerySection = document.querySelector('.gallery__section')
 const valueSection = document.querySelector('.value__section')
 
@@ -216,20 +216,20 @@ function scroll_hero() {
   })
 
   // GALLERY PARALLAX
-  imageWrappers.forEach((w) => {
-    const offset = -40 * Math.random()
-    gsap.to(w, {
-      yPercent: offset,
-      ease: 'none',
-      scrollTrigger: {
-        trigger: w,
-        start: 'top 99%',
-        end: 'bottom top',
-        scrub: true,
-        // markers: true,
-      },
-    })
-  })
+  // imageWrappers.forEach((w) => {
+  //   const offset = -40 * Math.random()
+  //   gsap.to(w, {
+  //     yPercent: offset,
+  //     ease: 'none',
+  //     scrollTrigger: {
+  //       trigger: w,
+  //       start: 'top 99%',
+  //       end: 'bottom top',
+  //       scrub: true,
+  //       // markers: true,
+  //     },
+  //   })
+  // })
 
   // MENU COLOR ADAPTATION
   gsap.to(hamburgerLines, {
@@ -322,6 +322,7 @@ function scroll_hero() {
       },
       {
         backgroundColor: '#ffd1d3',
+        // backgroundColor: '#302f2f',
         duration: duration,
       },
       0

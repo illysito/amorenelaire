@@ -184,7 +184,7 @@ export default class WorldHome {
       const item = this.imageStore[index]
 
       w.addEventListener('mousemove', (e) => {
-        if (index == 1 || index == this.imageStore.length - 6) return
+        if (index == 1 || index == this.imageStore.length - 2) return
         const rect = w.getBoundingClientRect()
 
         item.targetMouseX = (e.clientX - rect.left) / rect.width
@@ -195,7 +195,7 @@ export default class WorldHome {
         gsap.killTweensOf(item, 'warpFactor')
 
         // Claim & Services
-        if (index == 1 || index == this.imageStore.length - 6) {
+        if (index == 1 || index == this.imageStore.length - 2) {
           gsap.to(item, {
             warpFactor: 0.106,
             duration: 1.2,
@@ -207,24 +207,6 @@ export default class WorldHome {
             warpFactor: 0.108,
             duration: 1.2,
             ease: 'power2.inOut',
-            onComplete: () => {
-              // If they're still hovering, slowly consume the image TESTIMONIALS
-              if (
-                index == this.imageStore.length - 2 ||
-                index == this.imageStore.length - 3 ||
-                index == this.imageStore.length - 4 ||
-                index == this.imageStore.length - 5
-              ) {
-                gsap.to(item, {
-                  delay: 0.4,
-                  warpFactor: 1,
-                  duration: 1.2,
-                  ease: 'power3.inOut',
-                })
-              } else {
-                console.log('nothing on complete!')
-              }
-            },
           })
         }
 
@@ -232,10 +214,6 @@ export default class WorldHome {
           index != 0 &&
           index != 1 &&
           index != this.imageStore.length - 1 &&
-          index != this.imageStore.length - 6 &&
-          index != this.imageStore.length - 5 &&
-          index != this.imageStore.length - 4 &&
-          index != this.imageStore.length - 3 &&
           index != this.imageStore.length - 2
         ) {
           gsap.to(mousetrackPs, {
@@ -252,7 +230,7 @@ export default class WorldHome {
         gsap.killTweensOf(item, 'warpFactor')
         gsap.killTweensOf(mousetrackPs)
 
-        if (index == 1 || index == this.imageStore.length - 6) {
+        if (index == 1 || index == this.imageStore.length - 2) {
           gsap.to(item, {
             warpFactor: 0.1,
             duration: 1.2,
@@ -360,7 +338,7 @@ export default class WorldHome {
         img.mesh.material.uniforms.u_warpFactor.value = img.warpFactor
 
         // img.mesh.position.x -= 0.1 * (2 - 4 * this.targetMouseX)
-        const isServices = img === this.imageStore[this.imageStore.length - 6]
+        const isServices = img === this.imageStore[this.imageStore.length - 2]
         if (isServices) {
           img.mesh.material.uniforms.u_image_2.value =
             this.serviceTexturesGlobal[this.serviceActiveIndex]
@@ -544,26 +522,26 @@ export default class WorldHome {
         )
       ),
       // TESTIMONIALS
-      loader.loadAsync(
-        githubToJsDelivr(
-          'https://github.com/illysito/amorenelaire/blob/04a272803d184b7b7db65fda964d26b2c89a2af4/textures/BODA_M%26J-590.webp'
-        )
-      ),
-      loader.loadAsync(
-        githubToJsDelivr(
-          'https://github.com/illysito/amorenelaire/blob/9e43d2cbf191e1bad96c1e22e30f890dd6e1768e/textures/BODA_M%26J-473%20(1).webp'
-        )
-      ),
-      loader.loadAsync(
-        githubToJsDelivr(
-          'https://github.com/illysito/amorenelaire/blob/9e43d2cbf191e1bad96c1e22e30f890dd6e1768e/textures/BODA_M%26J-473%20(1).webp'
-        )
-      ),
-      loader.loadAsync(
-        githubToJsDelivr(
-          'https://github.com/illysito/amorenelaire/blob/04a272803d184b7b7db65fda964d26b2c89a2af4/textures/Boda%20Amanda%20%26%20Paula%20-25.webp'
-        )
-      ),
+      // loader.loadAsync(
+      //   githubToJsDelivr(
+      //     'https://github.com/illysito/amorenelaire/blob/04a272803d184b7b7db65fda964d26b2c89a2af4/textures/BODA_M%26J-590.webp'
+      //   )
+      // ),
+      // loader.loadAsync(
+      //   githubToJsDelivr(
+      //     'https://github.com/illysito/amorenelaire/blob/9e43d2cbf191e1bad96c1e22e30f890dd6e1768e/textures/BODA_M%26J-473%20(1).webp'
+      //   )
+      // ),
+      // loader.loadAsync(
+      //   githubToJsDelivr(
+      //     'https://github.com/illysito/amorenelaire/blob/9e43d2cbf191e1bad96c1e22e30f890dd6e1768e/textures/BODA_M%26J-473%20(1).webp'
+      //   )
+      // ),
+      // loader.loadAsync(
+      //   githubToJsDelivr(
+      //     'https://github.com/illysito/amorenelaire/blob/04a272803d184b7b7db65fda964d26b2c89a2af4/textures/Boda%20Amanda%20%26%20Paula%20-25.webp'
+      //   )
+      // ),
       // FOOTER
       loader.loadAsync(
         githubToJsDelivr(
@@ -653,26 +631,26 @@ export default class WorldHome {
         )
       ),
       // TESTIMONIALS
-      loader.loadAsync(
-        githubToJsDelivr(
-          'https://github.com/illysito/amorenelaire/blob/899d82aa4ed6674de27b2c50dc29605add36efda/textures/Testimonials-2-24.png'
-        )
-      ),
-      loader.loadAsync(
-        githubToJsDelivr(
-          'https://github.com/illysito/amorenelaire/blob/899d82aa4ed6674de27b2c50dc29605add36efda/textures/Testimonials-2-26.png'
-        )
-      ),
-      loader.loadAsync(
-        githubToJsDelivr(
-          'https://github.com/illysito/amorenelaire/blob/899d82aa4ed6674de27b2c50dc29605add36efda/textures/Testimonials-2-25.png'
-        )
-      ),
-      loader.loadAsync(
-        githubToJsDelivr(
-          'https://github.com/illysito/amorenelaire/blob/899d82aa4ed6674de27b2c50dc29605add36efda/textures/Testimonials-2-27.png'
-        )
-      ),
+      // loader.loadAsync(
+      //   githubToJsDelivr(
+      //     'https://github.com/illysito/amorenelaire/blob/899d82aa4ed6674de27b2c50dc29605add36efda/textures/Testimonials-2-24.png'
+      //   )
+      // ),
+      // loader.loadAsync(
+      //   githubToJsDelivr(
+      //     'https://github.com/illysito/amorenelaire/blob/899d82aa4ed6674de27b2c50dc29605add36efda/textures/Testimonials-2-26.png'
+      //   )
+      // ),
+      // loader.loadAsync(
+      //   githubToJsDelivr(
+      //     'https://github.com/illysito/amorenelaire/blob/899d82aa4ed6674de27b2c50dc29605add36efda/textures/Testimonials-2-25.png'
+      //   )
+      // ),
+      // loader.loadAsync(
+      //   githubToJsDelivr(
+      //     'https://github.com/illysito/amorenelaire/blob/899d82aa4ed6674de27b2c50dc29605add36efda/textures/Testimonials-2-27.png'
+      //   )
+      // ),
       // FOOTER
       loader.loadAsync(
         githubToJsDelivr(
@@ -878,53 +856,8 @@ export default class WorldHome {
         needsSwitch: false,
         edgeIsDown: false,
         needsDistortion: false,
-        warpFactor: 0.1,
+        warpFactor: 0.104,
         radiusMult: 4.4,
-      },
-      // TESTIMONIALS
-      {
-        amp: 2.5,
-        freq: 3,
-        offset: 4.14,
-        offsetFactor: 2.52,
-        needsSwitch: false,
-        edgeIsDown: false,
-        needsDistortion: false,
-        warpFactor: 0.0,
-        radiusMult: 1.2,
-      },
-      {
-        amp: 2.5,
-        freq: 3,
-        offset: 4.14,
-        offsetFactor: 2.52,
-        needsSwitch: false,
-        edgeIsDown: false,
-        needsDistortion: false,
-        warpFactor: 0.0,
-        radiusMult: 1.2,
-      },
-      {
-        amp: 2.5,
-        freq: 3,
-        offset: 4.14,
-        offsetFactor: 2.52,
-        needsSwitch: false,
-        edgeIsDown: false,
-        needsDistortion: false,
-        warpFactor: 0.0,
-        radiusMult: 1.2,
-      },
-      {
-        amp: 2.5,
-        freq: 3,
-        offset: 4.14,
-        offsetFactor: 2.52,
-        needsSwitch: false,
-        edgeIsDown: false,
-        needsDistortion: false,
-        warpFactor: 0.0,
-        radiusMult: 1.2,
       },
       // FOOTER
       {

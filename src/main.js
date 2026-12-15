@@ -45,12 +45,27 @@ async function runOrganizacionIntegralFunctions() {
   menu()
 }
 
+// BODORRIOS
+async function runBodorriosFunctions() {
+  const { default: bodorriosMotion } = await import(
+    './features/motion/bodorriosMotion'
+  )
+
+  menu()
+  bodorriosMotion()
+  // button()
+  logoMotion()
+}
+
+// LAB
 async function runLabFunctions() {
   const { default: lab } = await import('./features/motion/lab')
 
   lab()
+  button()
 }
 
+// CONTACT
 async function runContactFunctions() {
   const { default: contact } = await import('./features/motion/contact')
 
@@ -62,13 +77,21 @@ async function runContactFunctions() {
 
 const body = document.body
 
+// home
 if (body.classList.contains('body__home')) runHomeFunctions()
+// servicios
 if (body.classList.contains('body__organizacion')) {
   runOrganizacionIntegralFunctions()
 }
+// bodorrios
+if (body.classList.contains('body__bodorrios')) {
+  runBodorriosFunctions()
+}
+// lab
 if (body.classList.contains('body__lab')) {
   runLabFunctions()
 }
+// contact
 if (body.classList.contains('body__contact')) {
   runContactFunctions()
 }

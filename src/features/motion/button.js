@@ -20,6 +20,11 @@ function button() {
       buttonActiveColor = green
       buttonTextColor = black
       buttonTextActiveColor = black
+    } else if (document.body.classList.contains('body__lab')) {
+      buttonColor = black
+      buttonActiveColor = white
+      buttonTextColor = white
+      buttonTextActiveColor = black
     } else {
       buttonColor = green
       buttonActiveColor = pink
